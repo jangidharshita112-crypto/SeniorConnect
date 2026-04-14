@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SeniorConnect Pro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login-page" class="auth-wrapper">
+        <div class="login-card">
+            <div class="auth-header">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>SeniorConnect</h1>
+                <p>Login to your community</p>
+            </div>
+            <div class="auth-form">
+                <input type="text" id="username" placeholder="Full Name">
+                <input type="email" id="user-email" placeholder="College Email">
+                <input type="password" id="user-pass" placeholder="Password">
+                <select id="role">
+                    <option value="" disabled selected>Identify As...</option>
+                    <option value="fresher">Fresher (Learning)</option>
+                    <option value="senior">Senior (Guiding)</option>
+                </select>
+                <button onclick="login()" class="main-btn">Sign In</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="dashboard" class="app-container" style="display: none;">
+        <nav class="side-nav">
+            <div class="logo">SC</div>
+            <div class="nav-links">
+                <i title="Home" class="fas fa-home active" onclick="showSection('home-section', this)"></i>
+                <i title="Search" class="fas fa-search" onclick="showSection('search-section', this)"></i>
+                <i title="Contacts" class="fas fa-address-book" onclick="showSection('contact-list-section', this)"></i>
+                <i title="Profile" class="fas fa-user" onclick="showSection('profile-section', this)"></i>
+            </div>
+            <div class="logout-link" onclick="logout()"><i class="fas fa-power-off"></i></div>
+        </nav>
+
+        <main class="content-area">
+            <header class="top-bar">
+                <h2 id="section-title">Home Feed</h2>
+                <div class="user-info"><span id="display-name">User</span></div>
+            </header>
+
+            <div id="home-section" class="section">
+                <div id="senior-post-area" style="display: none;" class="create-post">
+                    <textarea id="post-text" placeholder="What's your advice for juniors today?"></textarea>
+                    <div class="post-footer">
+                        <button onclick="addPost()" class="post-btn">Share Post</button>
+                    </div>
+                </div>
+                <div id="feed-container"></div>
+            </div>
+
+            <div id="contact-list-section" class="section" style="display:none;">
+                <h3 class="section-heading">Senior Directory</h3>
+                <div id="contact-grid" class="contact-grid"></div>
+            </div>
+
+            <div id="search-section" class="section" style="display:none;">
+                <input type="text" placeholder="Search..." onkeyup="filterPosts()" id="search-input" class="stylish-search">
+            </div>
+
+            <div id="profile-section" class="section" style="display:none;">
+                <div class="profile-card">
+                    <div class="avatar-large"><i class="fas fa-user-circle"></i></div>
+                    <h2 id="profile-display-name">Name</h2>
+                    <hr>
+                    <div class="profile-info">
+                        <p><strong>Email:</strong> <span id="saved-email">-</span></p>
+                        <p><strong>WhatsApp:</strong> <span id="saved-phone">Not Added</span></p>
+                    </div>
+                    <button class="edit-btn" onclick="editContact()">Update WhatsApp</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
